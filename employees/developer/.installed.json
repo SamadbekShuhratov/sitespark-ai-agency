@@ -1,0 +1,15 @@
+{
+  "schema": "ai-employee-receipt/1",
+  "slug": "sitespark-developer",
+  "base_kit": "web-dev-employee",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "installed_on": "2026-11-12",
+  "files": {
+    "ROLE.md": "14abe93c944eb954",
+    "VERSION": "59854984853104df",
+    "employee.json": "e3e95849f97654a4",
+    "scripts/selftest.mjs": "c858ddd59f3b2b21"
+  },
+  "pending": []
+}

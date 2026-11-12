@@ -1,0 +1,44 @@
+{
+  "schema": "ai-employee/1",
+  "slug": "sitespark-designer",
+  "name": "Malika — Brand Designer & Content Writer",
+  "role": "Brand Designer & Content Writer",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "base_kit": "social-media-employee",
+  "repository": "https://github.com/markfulton/ai-employees",
+  "license": "MIT",
+  "agency": "SiteSpark AI Web Agency",
+  "requires": {
+    "node": ">=20",
+    "harness": [
+      "sitespark-engine",
+      "claude-code"
+    ]
+  },
+  "reports_to": "PM",
+  "hands_to": "Sales Strategist (demo → offer)",
+  "kpis": [
+    "Mock-ups built",
+    "Posts created",
+    "Posts published"
+  ],
+  "connections": [],
+  "routines": [],
+  "files": {
+    "kit": [
+      "ROLE.md",
+      "VERSION",
+      "employee.json",
+      "scripts/**"
+    ],
+    "merge": [],
+    "member": [
+      "RELEASES.md",
+      ".installed.json",
+      "state/**",
+      "runlog.jsonl",
+      "PAUSED"
+    ]
+  }
+}

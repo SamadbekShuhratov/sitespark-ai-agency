@@ -1,0 +1,15 @@
+{
+  "schema": "ai-employee-receipt/1",
+  "slug": "sitespark-contracts",
+  "base_kit": "sales-employee",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "installed_on": "2026-11-12",
+  "files": {
+    "ROLE.md": "928444f1b6ea720b",
+    "VERSION": "59854984853104df",
+    "employee.json": "b09b6c8e0c9d3aaf",
+    "scripts/selftest.mjs": "2c54bb6aedaee60e"
+  },
+  "pending": []
+}

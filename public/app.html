@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boss Command Center — SiteSpark</title>
+<link rel="icon" href="/static/favicon.svg"><link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<aside class="side">
+  <div class="logo">⚡ <span>SiteSpark</span></div>
+  <nav id="nav">
+    <a href="#overview" data-v="overview">👥 Employees</a>
+    <a href="#assign" data-v="assign">➕ Assign task</a>
+    <a href="#board" data-v="board">📋 Live task board</a>
+    <a href="#reports" data-v="reports">📊 Reports</a>
+    <a href="#chat" data-v="chat">💬 Chat</a>
+    <div class="nav-sep">Agency pipeline</div>
+    <a href="#leads" data-v="leads">🔎 Leads</a>
+    <a href="#pipeline" data-v="pipeline">🧩 Clients &amp; sites</a>
+    <a href="#approvals" data-v="approvals">✅ Approvals <b id="apprBadge" class="badge" hidden></b></a>
+    <a href="#logs" data-v="logs">🧾 Logs &amp; integrations</a>
+  </nav>
+  <div class="side-foot"><span id="live" class="live off">● live</span><button id="logout" class="btn ghost sm">Sign out</button></div>
+</aside>
+<main id="main"><div class="loading">Loading…</div></main>
+<div id="modal" class="modal" hidden><div class="modal-card"><button class="x" id="modalClose" aria-label="Close">×</button><div id="modalBody"></div></div></div>
+<div id="toasts" class="toasts"></div>
+<script src="/static/charts.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

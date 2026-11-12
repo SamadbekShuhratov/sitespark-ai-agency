@@ -1,0 +1,15 @@
+{
+  "schema": "ai-employee-receipt/1",
+  "slug": "sitespark-designer",
+  "base_kit": "social-media-employee",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "installed_on": "2026-11-12",
+  "files": {
+    "ROLE.md": "30c73701a96c4f2b",
+    "VERSION": "59854984853104df",
+    "employee.json": "ce539c760b35df15",
+    "scripts/selftest.mjs": "f550b00d7df32054"
+  },
+  "pending": []
+}

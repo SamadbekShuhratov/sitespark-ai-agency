@@ -1,0 +1,59 @@
+{
+  "schema": "ai-employee/1",
+  "slug": "sitespark-pm",
+  "name": "Aziza — Project Manager (Chief of Staff)",
+  "role": "Project Manager (Chief of Staff)",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "base_kit": "chief-of-staff",
+  "repository": "https://github.com/markfulton/ai-employees",
+  "license": "MIT",
+  "agency": "SiteSpark AI Web Agency",
+  "requires": {
+    "node": ">=20",
+    "harness": [
+      "sitespark-engine",
+      "claude-code"
+    ]
+  },
+  "reports_to": "Boss",
+  "hands_to": "All 7 employees",
+  "kpis": [
+    "Tasks delegated",
+    "Daily reports sent",
+    "Stuck/overdue tasks flagged"
+  ],
+  "connections": [],
+  "routines": [
+    {
+      "id": "pm-audit",
+      "days": "mon-sun",
+      "fire": "13:00",
+      "period_key": "YYYY-MM-DD",
+      "browser": "never"
+    },
+    {
+      "id": "pm-daily-report",
+      "days": "mon-sun",
+      "fire": "19:00",
+      "period_key": "YYYY-MM-DD",
+      "browser": "never"
+    }
+  ],
+  "files": {
+    "kit": [
+      "ROLE.md",
+      "VERSION",
+      "employee.json",
+      "scripts/**"
+    ],
+    "merge": [],
+    "member": [
+      "RELEASES.md",
+      ".installed.json",
+      "state/**",
+      "runlog.jsonl",
+      "PAUSED"
+    ]
+  }
+}

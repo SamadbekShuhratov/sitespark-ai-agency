@@ -1,0 +1,44 @@
+{
+  "schema": "ai-employee/1",
+  "slug": "sitespark-contracts",
+  "name": "Nilufar — Contracts & Onboarding Manager",
+  "role": "Contracts & Onboarding Manager",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "base_kit": "sales-employee",
+  "repository": "https://github.com/markfulton/ai-employees",
+  "license": "MIT",
+  "agency": "SiteSpark AI Web Agency",
+  "requires": {
+    "node": ">=20",
+    "harness": [
+      "sitespark-engine",
+      "claude-code"
+    ]
+  },
+  "reports_to": "PM",
+  "hands_to": "Full-Stack Developer (kick-off)",
+  "kpis": [
+    "Contracts signed",
+    "Intakes received",
+    "Signed revenue"
+  ],
+  "connections": [],
+  "routines": [],
+  "files": {
+    "kit": [
+      "ROLE.md",
+      "VERSION",
+      "employee.json",
+      "scripts/**"
+    ],
+    "merge": [],
+    "member": [
+      "RELEASES.md",
+      ".installed.json",
+      "state/**",
+      "runlog.jsonl",
+      "PAUSED"
+    ]
+  }
+}

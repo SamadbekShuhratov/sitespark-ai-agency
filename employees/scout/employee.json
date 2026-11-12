@@ -1,0 +1,52 @@
+{
+  "schema": "ai-employee/1",
+  "slug": "sitespark-scout",
+  "name": "Bekzod — Lead Scout (Local Business Researcher)",
+  "role": "Lead Scout (Local Business Researcher)",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "base_kit": "gtm-engineer",
+  "repository": "https://github.com/markfulton/ai-employees",
+  "license": "MIT",
+  "agency": "SiteSpark AI Web Agency",
+  "requires": {
+    "node": ">=20",
+    "harness": [
+      "sitespark-engine",
+      "claude-code"
+    ]
+  },
+  "reports_to": "PM",
+  "hands_to": "Brand Designer (top leads → demo site)",
+  "kpis": [
+    "Leads found today",
+    "Leads with phone/email",
+    "Avg lead score"
+  ],
+  "connections": [],
+  "routines": [
+    {
+      "id": "scout-lead-hunt",
+      "days": "mon-fri",
+      "fire": "09:00",
+      "period_key": "YYYY-MM-DD",
+      "browser": "never"
+    }
+  ],
+  "files": {
+    "kit": [
+      "ROLE.md",
+      "VERSION",
+      "employee.json",
+      "scripts/**"
+    ],
+    "merge": [],
+    "member": [
+      "RELEASES.md",
+      ".installed.json",
+      "state/**",
+      "runlog.jsonl",
+      "PAUSED"
+    ]
+  }
+}

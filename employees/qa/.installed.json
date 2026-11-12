@@ -1,0 +1,15 @@
+{
+  "schema": "ai-employee-receipt/1",
+  "slug": "sitespark-qa",
+  "base_kit": "seo-employee",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "installed_on": "2026-11-12",
+  "files": {
+    "ROLE.md": "c1c6d161e69849cf",
+    "VERSION": "59854984853104df",
+    "employee.json": "69414d3653d1d7d8",
+    "scripts/selftest.mjs": "c37be51976ba132e"
+  },
+  "pending": []
+}

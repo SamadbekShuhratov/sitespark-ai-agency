@@ -1,0 +1,15 @@
+{
+  "schema": "ai-employee-receipt/1",
+  "slug": "sitespark-pm",
+  "base_kit": "chief-of-staff",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "installed_on": "2026-11-12",
+  "files": {
+    "ROLE.md": "6180ed24563d9e98",
+    "VERSION": "59854984853104df",
+    "employee.json": "ee37c8c7bdac2a21",
+    "scripts/selftest.mjs": "85f9c55148c59962"
+  },
+  "pending": []
+}

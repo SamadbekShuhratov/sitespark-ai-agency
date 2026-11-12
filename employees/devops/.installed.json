@@ -1,0 +1,15 @@
+{
+  "schema": "ai-employee-receipt/1",
+  "slug": "sitespark-devops",
+  "base_kit": "customer-satisfaction-employee",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "installed_on": "2026-11-12",
+  "files": {
+    "ROLE.md": "d78b0c70f3aeb36d",
+    "VERSION": "59854984853104df",
+    "employee.json": "dbb78dbe77693566",
+    "scripts/selftest.mjs": "14e18cf6ea41e34b"
+  },
+  "pending": []
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "ai-employee-receipt/1",
+  "slug": "sitespark-scout",
+  "base_kit": "gtm-engineer",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "installed_on": "2026-11-12",
+  "files": {
+    "ROLE.md": "aafee21f5d5563e2",
+    "VERSION": "59854984853104df",
+    "employee.json": "1c2c42ff608c5252",
+    "scripts/selftest.mjs": "5f979897d074e992"
+  },
+  "pending": []
+}

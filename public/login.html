@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boss Command Center — Sign in</title>
+<link rel="icon" href="/static/favicon.svg"><link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="logo">⚡ <span>SiteSpark</span></div>
+    <h1>Boss Command Center</h1>
+    <p class="muted">AI Web Agency · only the Boss can sign in</p>
+    <form id="loginForm" autocomplete="on">
+      <label>Username<input id="u" name="username" autocomplete="username" required></label>
+      <label>Password<input id="p" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary wide" type="submit">Sign in</button>
+      <p id="err" class="error" role="alert"></p>
+    </form>
+  </main>
+  <script src="/static/login.js"></script>
+</body>
+</html>

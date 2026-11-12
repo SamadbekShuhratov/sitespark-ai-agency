@@ -1,0 +1,44 @@
+{
+  "schema": "ai-employee/1",
+  "slug": "sitespark-developer",
+  "name": "Timur — Full-Stack Developer",
+  "role": "Full-Stack Developer",
+  "version": "1.0.0",
+  "standard": "1.5",
+  "base_kit": "web-dev-employee",
+  "repository": "https://github.com/markfulton/ai-employees",
+  "license": "MIT",
+  "agency": "SiteSpark AI Web Agency",
+  "requires": {
+    "node": ">=20",
+    "harness": [
+      "sitespark-engine",
+      "claude-code"
+    ]
+  },
+  "reports_to": "PM",
+  "hands_to": "QA & Security Auditor",
+  "kpis": [
+    "Sites built",
+    "Fixes shipped",
+    "Pages generated"
+  ],
+  "connections": [],
+  "routines": [],
+  "files": {
+    "kit": [
+      "ROLE.md",
+      "VERSION",
+      "employee.json",
+      "scripts/**"
+    ],
+    "merge": [],
+    "member": [
+      "RELEASES.md",
+      ".installed.json",
+      "state/**",
+      "runlog.jsonl",
+      "PAUSED"
+    ]
+  }
+}
