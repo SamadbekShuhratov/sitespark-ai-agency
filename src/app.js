@@ -13,6 +13,9 @@ import { EMPLOYEES, byId, agentName } from './employees.js';
 import { agencySummary, employeeReport, series, csvExport } from './reports.js';
 import { chat } from './chat.js';
 import { createPublicRoutes, resetSiteRate } from './public.js';
+import { createLandingRoutes, leadProgress, CATEGORIES } from './landing.js';
+import { decrypt } from './util.js';
+import { prettyCategory } from './sitegen/content.js';
 import { pm } from './agents/pm.js';
 import { scout } from './agents/scout.js';
 import { designer } from './agents/designer.js';
@@ -42,7 +45,7 @@ export function createApp(opts = {}) {
   const agents = { pm, scout, designer, sales, contracts, developer, qa, devops };
   const engine = createEngine({ db, log, ledger, agents, ctxBase });
   const ctx = { ...ctxBase, engine };
-  const publicRoutes = createPublicRoutes({ db, engine, config, log, mailer, baseUrl });
+  const publicRoutes = [...createLandingRoutes({ db, engine, config, log }), ...createPublicRoutes({ db, engine, config, log, mailer, baseUrl })];
 
   // ---------- SSE live updates ----------
   const clients = new Set();
@@ -94,6 +97,39 @@ export function createApp(opts = {}) {
     const city = String(b.city || config.defaultCity).slice(0, 40); const limit = Math.min(50, Math.max(1, Number(b.limit) || config.leadsPerRun));
     const t = engine.assign({ agentId: 'scout', type: 'find_leads', title: `Find ${limit} ${b.category || 'local businesses'} without a website in ${city}`, priority: 'High', assignedBy: 'Boss', payload: { city, category: b.category || null, limit, mockups: Number.isFinite(+b.mockups) ? +b.mockups : config.autoMockupsPerRun } });
     json(res, 201, t);
+  });
+  // ---------- Test Lab: every client-side link + inbox credentials, manual leads, sample tasks ----------
+  on('GET', /^\/api\/testlab$/, (req, res) => json(res, 200, {
+    categories: CATEGORIES,
+    leads: db.all('leads').slice().reverse().map(l => {
+      const g = leadProgress(db, l);
+      const pw = g.proj?.adminSecret ? decrypt(g.proj.adminSecret) : null;
+      return { id: l.id, name: l.name, source: l.source, status: l.status, current: g.current, done: g.done,
+        links: { ...g.links, status: l.requestToken ? `/r/${l.requestToken}` : null, inbox: g.proj?.adminHash ? `/sites/${g.proj.slug}/admin` : null },
+        inboxLogin: pw ? { user: g.proj.adminUser, password: pw } : null, qa: { preview: g.proj?.qaPreview || null, production: g.proj?.qaProduction || null } };
+    })
+  }));
+  on('POST', /^\/api\/leads$/, async (req, res) => {
+    const b = await readBody(req);
+    const name = String(b.name || '').trim().slice(0, 80); if (name.length < 2) return json(res, 400, { error: 'Business name is required' });
+    const category = CATEGORIES.some(([v]) => v === b.category) ? b.category : 'office:company';
+    const lead = db.insert('leads', { name, nameLatin: '', category, categoryLabel: prettyCategory(category), phone: String(b.phone || '').slice(0, 30), email: String(b.email || '').slice(0, 120),
+      address: String(b.address || '').slice(0, 160), city: String(b.city || config.defaultCity).slice(0, 40), hours: '', socials: {}, source: 'Manual entry (Boss)', sourceId: `manual/${Date.now()}`, sourceUrl: '', score: 5, status: 'New' });
+    if (b.mockup !== false && b.mockup !== 'false') engine.assign({ agentId: 'designer', type: 'build_mockup', title: `Demo website for ${name}`, description: `Lead ${lead.id} added manually by the Boss`, priority: 'High', assignedBy: 'Boss', payload: { leadId: lead.id }, dedupeKey: `mockup:${lead.id}` });
+    json(res, 201, lead);
+  });
+  on('POST', /^\/api\/testlab\/sample-tasks$/, (req, res) => {
+    const samples = [
+      ['pm', 'Audit all employees and flag stuck or overdue work', 'audit'],
+      ['scout', `Find 5 businesses without a website in ${config.defaultCity}`, 'freeform'],
+      ['designer', 'Write 1 LinkedIn post and 1 Instagram post about our free demo offer', 'freeform'],
+      ['sales', 'Review the sales funnel and suggest next follow-ups', 'freeform'],
+      ['contracts', 'Summarise contracts: signed, awaiting signature, waiting for intake', 'freeform'],
+      ['developer', 'Review current builds and report status', 'freeform'],
+      ['qa', 'Summarise QA results across all sites', 'freeform'],
+      ['devops', 'Report live sites, deployments and the support desk', 'freeform']
+    ];
+    json(res, 201, samples.map(([agentId, title, type]) => engine.assign({ agentId, title, type, priority: 'Low', assignedBy: 'Boss (Test Lab)' }).id));
   });
   on('GET', /^\/api\/leads$/, (req, res) => json(res, 200, db.all('leads').slice().reverse()));
   on('POST', /^\/api\/leads\/(L-\d+)\/mockup$/, (req, res, [id]) => {
@@ -186,7 +222,6 @@ export function createApp(opts = {}) {
 
     try {
       if (p === '/healthz') return json(res, 200, { ok: true, uptime: Math.round(process.uptime()), tasks: db.count('tasks') });
-      if (p === '/' ) return redirect(res, currentUser(req) ? '/app' : '/login');
       if (p.startsWith('/static/')) return serveStatic(res, p.slice(8));
       if (p === '/login' && req.method === 'GET') return currentUser(req) ? redirect(res, '/app') : serveStatic(res, 'login.html', { 'Content-Security-Policy': DASH_CSP });
       if (p === '/api/login' && req.method === 'POST') {

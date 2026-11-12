@@ -130,6 +130,34 @@ ${leads.map(l => `<tr><td>${l.id}</td><td><b>${esc(l.name)}</b><br><a href="${es
 ${a.status === 'Pending' ? `<div class="row"><button class="btn primary sm" data-act="approve" data-id="${a.id}">Approve</button><button class="btn sm" data-act="reject" data-id="${a.id}">Reject</button></div>` : ''}</div>`).join('') || '<p class="muted">Nothing waiting for you.</p>'}</div>`;
     },
 
+    async testlab() {
+      const d = await api('/api/testlab');
+      const STEP = [['received', 'Request'], ['demo', 'Demo'], ['offer', 'Offer'], ['accepted', 'Accepted'], ['signed', 'Signed'], ['building', 'Build+QA'], ['live', 'Live']];
+      const L = (href, label) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${label} ↗</a>` : `<span class="muted">${label}</span>`;
+      main.innerHTML = `<header class="ph"><div><h1>Test Lab</h1><p class="muted">Test every employee and the customer side yourself. Everything here creates real records in the ledger.</p></div>
+<div class="row"><a class="btn primary" href="/" target="_blank" rel="noopener">🌐 Open agency website (customer side)</a><button class="btn" data-act="samples">▶ Run a sample task for all 8 employees</button></div></header>
+<div class="grid2"><div class="panel"><h3>How to test the full customer journey</h3><ol class="guide">
+<li>Open the <b>agency website</b> and submit “Get a free demo” as a business owner (use your own email to receive the offer).</li>
+<li>You land on the <b>status page</b>. Malika designs the demo, Sardor prepares the offer. The page refreshes by itself.</li>
+<li>Open the <b>offer</b>, choose a package + care plan and accept. Nilufar prepares the <b>agreement</b>. Sign it and fill in the <b>onboarding form</b>.</li>
+<li>Timur builds the site, Kamola runs 30+ QA &amp; security tests, Rustam deploys it and hands it over. Watch it on the <a href="#board">Live task board</a>.</li>
+<li>Open the <b>live site</b>, send a message through its contact form. Then open the <b>client inbox</b> with the login below and send a support ticket. Rustam triages it.</li></ol></div>
+<form id="leadForm" class="panel form-grid"><h3 class="span2">Add a business manually (skips the lead search)</h3>
+<label>Business name<input name="name" required maxlength="80" placeholder="e.g. Test Bakery"></label>
+<label>Category<select name="category">${d.categories.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
+<label>City<input name="city" value="Tashkent"></label><label>Phone<input name="phone" placeholder="+998…"></label>
+<label>Email (offer goes here)<input name="email" type="email"></label><label>Address<input name="address"></label>
+<div class="span2"><button class="btn primary">Add &amp; design a demo</button></div></form></div>
+<div class="panel"><h3>Customer-side links for every lead (${d.leads.length})</h3><table class="tbl"><thead><tr><th>Lead</th><th>Progress</th><th>Customer pages</th><th>Site</th><th>Client inbox login</th><th>QA</th></tr></thead><tbody>
+${d.leads.map(l => `<tr><td><b>${esc(l.name)}</b><br><small class="muted">${l.id} · ${esc(l.source)}</small></td>
+<td><div class="dots">${STEP.map(([k, t]) => `<i class="${l.done[k] ? 'on' : k === l.current ? 'now' : ''}" title="${t}"></i>`).join('')}</div><small>${esc(l.status)}</small></td>
+<td class="links">${L(l.links.status, 'Status page')} ${L(l.links.demo, 'Demo')} ${L(l.links.offer, 'Offer')} ${L(l.links.contract, l.done.signed ? 'Intake form' : 'Agreement')}</td>
+<td class="links">${L(l.links.preview, 'Preview')} ${L(l.links.live, 'Live')}</td>
+<td>${l.inboxLogin ? `${L(l.links.inbox, 'Inbox')}<br><code>${esc(l.inboxLogin.user)}</code> / <code>${esc(l.inboxLogin.password)}</code>` : '<span class="muted">after build</span>'}</td>
+<td>${l.qa.preview ? `<a href="#qa/${l.qa.preview}">preview</a>` : ''} ${l.qa.production ? `<a href="#qa/${l.qa.production}">prod</a>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No leads yet — add one above or use the agency website.</td></tr>'}</tbody></table></div>`;
+      $('#leadForm').addEventListener('submit', async (ev) => { ev.preventDefault(); try { const l = await api('/api/leads', { method: 'POST', body: Object.fromEntries(new FormData(ev.target)) }); toast(`${l.id} added — Malika is designing the demo`, 'ok'); ev.target.reset(); document.activeElement.blur(); render(); } catch (e) { toast(e.message, 'err'); } });
+    },
+
     async logs() {
       const [logs, emails] = await Promise.all([api('/api/logs'), api('/api/emails')]);
       const i = S.integrations;
@@ -196,6 +224,7 @@ ${groups.map(g => `<h4>${esc(g)}</h4><ul class="checks">${r.checks.filter(c => c
       if (a === 'copy-post') { const p = main._posts.find(x => x.id === id); await navigator.clipboard.writeText(`${p.title}\n\n${p.body}`); toast('Post copied'); }
       if (a === 'approve' || a === 'reject') { await api('/api/approvals/' + id, { method: 'POST', body: { decision: a } }); toast(a === 'approve' ? 'Approved' : 'Rejected', 'ok'); await loadState(); render(); }
       if (a === 'retry') { await api(`/api/tasks/${id}/retry`, { method: 'POST' }); toast(`${id} re-queued`, 'ok'); openTask(id); }
+      if (a === 'samples') { const ids = await api('/api/testlab/sample-tasks', { method: 'POST' }); toast(`${ids.length} sample tasks assigned (${ids[0]}…)`, 'ok'); }
       if (a === 'resync') { await api('/api/ledger/resync', { method: 'POST' }); toast('Ledger re-sync started'); }
     } catch (err) { toast(err.message, 'err'); }
   });
@@ -207,7 +236,7 @@ ${groups.map(g => `<h4>${esc(g)}</h4><ul class="checks">${r.checks.filter(c => c
   async function render() {
     const base = view.startsWith('reports') ? 'reports' : view;
     document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === base));
-    if (document.activeElement?.closest?.('#assignForm, #chatForm, .modal')) return; // don't clobber typing
+    if (document.activeElement?.closest?.('#assignForm, #chatForm, #leadForm, .modal')) return; // don't clobber typing
     try { await (views[base] || views.overview)(); } catch (e) { if (e.message !== 'signed out') main.innerHTML = `<div class="warn">Error: ${esc(e.message)}</div>`; }
   }
   async function route() {

@@ -42,7 +42,7 @@ export const sales = {
 
     let channel, note;
     if (lead.email) {
-      const sent = await mailer.send({ to: lead.email, ...mail, kind: 'client', meta: { proposalId: prop.id, leadId: lead.id } });
+      const sent = await mailer.send({ to: lead.email, ...mail, kind: 'client', meta: { proposalId: prop.id, leadId: lead.id, approved: !!lead.inbound /* the business asked for this demo */ } });
       if (sent.status === 'sent') { channel = 'email'; note = `Offer emailed to ${lead.email}.`; db.update('proposals', prop.id, { status: 'Sent', sentAt: new Date().toISOString(), channel }); }
       else if (sent.status === 'held') {
         channel = 'email (held)';

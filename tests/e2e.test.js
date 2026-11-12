@@ -139,3 +139,24 @@ test('reports, CSV export, retry, board filters', async () => {
   assert.equal((await call(`/api/tasks/${blocked[0].id}/retry`, { method: 'POST' })).status, 200);
   assert.equal((await call('/api/cron/daily?key=wrong')).status, 403);
 });
+
+test('customer side: agency website → demo request → status page; Test Lab', async () => {
+  const home = await fetch(base + '/'); assert.equal(home.status, 200); assert.match(await home.text(), /Get a free demo/);
+  const bad = await form('/request', { business: 'X', name: '' }); assert.equal(bad.status, 400);
+  const r = await form('/request', { business: 'Sweet Bakery', category: 'shop:bakery', city: 'Tashkent', name: 'Aziz', phone: '+998901234567' });
+  assert.equal(r.status, 303); const status = r.headers.get('location'); assert.match(status, /^\/r\//);
+  assert.ok(await app.engine.idle(10000));
+  const page = await (await fetch(base + status)).text();
+  assert.match(page, /Sweet Bakery/); assert.match(page, /See prices/);
+  assert.equal((await form('/request', { business: 'Bot', name: 'Bot', phone: '1', website: 'spam' })).headers.get('location'), '/');
+  const lab = (await call('/api/testlab')).body;
+  const live = lab.leads.find(l => l.done.live);
+  assert.ok(live.inboxLogin.password && live.links.live, 'test lab exposes live links + inbox login to the Boss');
+  assert.equal(lab.leads.find(l => l.name === 'Sweet Bakery').current, 'accepted');
+  const man = await call('/api/leads', { method: 'POST', body: JSON.stringify({ name: 'Manual Test Shop', category: 'shop:clothes' }) });
+  assert.equal(man.status, 201);
+  const ids = (await call('/api/testlab/sample-tasks', { method: 'POST' })).body; assert.equal(ids.length, 8);
+  assert.ok(await app.engine.idle(20000));
+  assert.ok(ids.every(id => ['Completed', 'Blocked'].includes(app.db.get('tasks', id).status)));
+  assert.equal((await fetch(base + '/api/testlab')).status, 401, 'Test Lab is Boss-only');
+});

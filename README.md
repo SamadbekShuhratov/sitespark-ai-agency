@@ -85,6 +85,12 @@ Optional: `NETLIFY_TOKEN` (each client site gets its own Netlify site + HTTPS), 
 
 **Test credentials for the lecturer:** username `boss`, password = the `BOSS_PASSWORD` you set (write both in the submission).
 
+## Customer side & Test Lab
+
+* **`/` — agency website** (public, English): packages, care plans, AI team, and a **“Get a free demo”** form. A business owner submits it → lands on **`/r/<token>` live status page** that follows the AI team step by step (demo → offer → agreement → build & QA → live) and shows the next action button.
+* Other customer pages: `/demo/<slug>` demo · `/p/<token>` offer (choose package/plan, accept or decline) · `/c/<token>` e-sign agreement · `/intake/<token>` onboarding form · `/sites/<slug>/` the built site · `/sites/<slug>/admin` client inbox (messages + “request a change” ticket).
+* **Dashboard → 🧪 Test Lab** (Boss only): every customer link for every lead in one table with progress dots, the client-inbox login of each built site, QA report links, a form to add a business manually (no lead search needed), and **“Run a sample task for all 8 employees”**.
+
 ## Using it (what to show in the video)
 
 1. **Employees** → *Find new leads* (e.g. Tashkent, cafés, 10). Watch the **Live task board**: Bekzod → Malika (demos) → Sardor (offers).
